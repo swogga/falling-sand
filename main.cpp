@@ -1,14 +1,14 @@
 #include <raylib.h>
 
 int main() {
-  const int CELL_SIZE = 4;
+  const int CELL_SIZE = 8;
   const int W = 1000;
-  const int H = 1000;
+  const int H = 800;
   const int ROWS = H / CELL_SIZE;
   const int COLS = W / CELL_SIZE;
 
   InitWindow(W, H, "Falling Sand");
-  SetTargetFPS(90);
+  SetTargetFPS(120);
 
   short matrix[ROWS][COLS] = {};
 
@@ -21,6 +21,14 @@ int main() {
       }
     }
 
+    if (IsKeyPressed(KEY_C)) {
+      for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
+          matrix[i][j] = 0;
+        }
+      }
+    }
+
     for (int row = ROWS - 2; row >= 0; row--) {
       for (int col = 0; col < COLS; col++) {
         if (matrix[row][col] == 1) {
@@ -28,11 +36,11 @@ int main() {
           if (matrix[row + 1][col] == 0) {
             matrix[row][col] = 0;
             matrix[row + 1][col] = 1;
-          } else if (col + dir >= 0 && col + dir < 250 &&
+          } else if (col + dir >= 0 && col + dir < COLS &&
                      matrix[row + 1][col + dir] == 0) {
             matrix[row][col] = 0;
             matrix[row + 1][col + dir] = 1;
-          } else if (col - dir >= 0 && col - dir < 250 &&
+          } else if (col - dir >= 0 && col - dir < COLS &&
                      matrix[row + 1][col - dir] == 0) {
             matrix[row][col] = 0;
             matrix[row + 1][col - dir] = 1;
@@ -53,14 +61,7 @@ int main() {
       }
     }
 
-    if (IsKeyPressed(KeyboardKey::KEY_C)) {
-      for (int i = 0; i < 250; i++) {
-        for (int j = 0; j < 250; j++) {
-          matrix[i][j] = 0;
-        }
-      }
-    }
-    DrawText("Clean: C", 100, 100, 30, WHITE);
+    DrawText("Clean: C", 50, 50, 30, WHITE);
     EndDrawing();
   }
 
